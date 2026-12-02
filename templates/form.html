@@ -1,15 +1,26 @@
 {% extends "base.html" %}
+
 {% block body %}
     <h2>Example Form</h2>
-    <form action="/form-example" method="post">
-        <label>First name: <input type="text" name="firstname"/></label><br/>
-        <label>Last name: <input type="text" name="lastname"/></label><br/>
-        <input type="submit" value="Submit"><br/>
+
+    <form action="{{ url_for('form') }}" method="post">
+        <label>
+            First name:
+            <input type="text" name="firstname" value="{{ info.firstname if info else '' }}">
+        </label>
+        <br>
+
+        <label>
+            Last name:
+            <input type="text" name="lastname" value="{{ info.lastname if info else '' }}">
+        </label>
+        <br>
+
+        <input type="submit" value="Submit">
     </form>
 
     {% if info %}
         <h3>Submitted name:</h3>
-        <p>{{ info['firstname'] }} {{ info['lastname'] }}</p>
+        <p>{{ info.firstname }} {{ info.lastname }}</p>
     {% endif %}
-
 {% endblock %}
